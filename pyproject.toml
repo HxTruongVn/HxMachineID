@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hxmachineid"
+version = "0.1.0.dev0"
+requires-python = ">=3.10"
+
+[project.optional-dependencies]
+qr = ["qrcode[pil]>=8", "zxing-cpp>=2.3"]
+
+[project.scripts]
+hxmachineid = "hxmachineid.__main__:main"
