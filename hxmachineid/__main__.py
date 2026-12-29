@@ -16,7 +16,7 @@ def main():
     args = parser.parse_args()
     try:
         if args.demo:
-            device = Identity("PHN", "AND", "0123456789ABCDEF" * 2)
+            device = Identity("DPC", "WIN", "0123456789ABCDEF" * 2)
         elif args.text is not None:
             device = decode(args.text)
         elif args.read:

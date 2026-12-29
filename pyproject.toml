@@ -9,6 +9,10 @@ requires-python = ">=3.10"
 
 [project.optional-dependencies]
 qr = ["qrcode[pil]>=8", "zxing-cpp>=2.3"]
+desktop = ["PySide6-Essentials>=6.5", "qrcode[pil]>=8", "zxing-cpp>=2.3"]
 
 [project.scripts]
 hxmachineid = "hxmachineid.__main__:main"
+
+[project.gui-scripts]
+HxMachineID-GUI = "hxmachineid.gui:main"

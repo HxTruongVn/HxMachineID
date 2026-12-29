@@ -4,15 +4,19 @@ from io import BytesIO
 from .core import Identity
 
 
-def to_text(device):
-    data = f"HX1-{device.kind}-{device.system}-{device.fingerprint}"
+def _serialize(device, version):
+    data = f"{version}-{device.kind}-{device.system}-{device.fingerprint}"
     return f"{data}-{zlib.crc32(data.encode('ascii')):08X}"
+
+
+def to_text(device):
+    return _serialize(device, "Hx1")
 
 
 def from_text(value):
     version, kind, system, fingerprint, checksum = value.split("-")
     device = Identity(kind, system, fingerprint)
-    if value != to_text(device):
+    if version not in ("Hx1", "HX1") or value != _serialize(device, version):
         raise ValueError("Unsupported version or invalid checksum")
     return device
 

@@ -5,13 +5,21 @@ from hxmachineid import Identity, encode, decode, register
 from hxmachineid.core import KINDS, SYSTEMS
 from hxmachineid.windows import classify, detect
 
-SAMPLE = "HX1-PHN-AND-0123456789ABCDEF0123456789ABCDEF-0B1EE76E"
+SAMPLE = "Hx1-DPC-WIN-0123456789ABCDEF0123456789ABCDEF-76A08246"
 
 
 class TestHX(unittest.TestCase):
     def test_vector(self):
         device = decode(SAMPLE)
         self.assertEqual(encode(decode(encode(device, "qr"), "qr")), SAMPLE)
+
+    def test_legacy(self):
+        old = "HX1-PHN-AND-0123456789ABCDEF0123456789ABCDEF-0B1EE76E"
+        self.assertTrue(encode(decode(old)).startswith("Hx1-PHN-AND-"))
+
+    def test_pc(self):
+        for code in (3, 4, 5, 6, 7, 13, 15, 16, 24, 35, 36):
+            self.assertEqual(classify([code]), "DPC")
 
     def test_profiles(self):
         for kind in KINDS:
@@ -20,7 +28,7 @@ class TestHX(unittest.TestCase):
                 self.assertEqual(decode(encode(device)), device)
 
     def test_corruption(self):
-        for text in (SAMPLE[:-1], SAMPLE.replace("HX1", "HX2"), SAMPLE.replace("AND", "IOS"), ""):
+        for text in (SAMPLE[:-1], SAMPLE.replace("Hx1", "Hx2"), SAMPLE.replace("WIN", "IOS"), ""):
             with self.assertRaises(ValueError):
                 decode(text)
 

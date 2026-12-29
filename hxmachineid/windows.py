@@ -10,7 +10,7 @@ def classify(codes):
     for code in codes:
         if code in (8, 9, 10, 14, 31, 32):
             kinds.add("LTP")
-        elif code in (3, 4, 5, 6, 7, 13, 15, 16, 35, 36):
+        elif code in (3, 4, 5, 6, 7, 13, 15, 16, 24, 35, 36):
             kinds.add("DPC")
         elif code == 30:
             kinds.add("TAB")
@@ -29,6 +29,6 @@ def detect():
     @{uuid=$id; types=$types} | ConvertTo-Json -Compress
     """
     raw = subprocess.check_output(["powershell.exe", "-NoProfile", "-NonInteractive",
-                                   "-Command", script], timeout=15)
+                                   "-Command", script], creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0), timeout=15)
     profile = json.loads(raw)
     return Identity.from_uuid(classify(profile["types"]), "WIN", profile["uuid"] or "")
