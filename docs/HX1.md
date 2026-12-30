@@ -42,3 +42,21 @@ Tiền tố Hx và số phiên bản 1 tạo thành Hx1. Đây là quy ước c�
 | SRV | 17, 23 |
 
 Máy chuyển đổi và tháo rời được xếp vào nhóm laptop theo quy ước của dự án.
+
+## HxPC1
+
+Hồ sơ cục bộ dành cho DPC Windows. Text và QR tiếp tục dùng Hx1. Khi CIM trả về UUID trống, sai định dạng, toàn 0 hoặc toàn F, dùng serial mainboard đã chuẩn hóa nếu có. Khi truy vấn UUID bị lỗi, dừng để tránh tự đổi nguồn do lỗi truy cập. Chuyển nguồn có thể làm đổi mã. Khi UUID hợp lệ nhưng bị trùng, cần hồ sơ để kiểm tra khác biệt mainboard.
+
+| Dữ liệu | Điểm tối đa |
+|---|---:|
+| UUID hệ thống | 40 |
+| Serial mainboard | 30 |
+| ProcessorId và tên CPU | 15 |
+| Serial BIOS | 10 |
+| Model hệ thống | 5 |
+
+Lưu theo yêu cầu dưới dạng JSON gồm schema HxPC1 và fields. UUID dùng dấu vân tay Hx1. Với các trường khác, viết hoa, thu gọn khoảng trắng và bỏ giá trị mặc định phổ biến. Lấy 16 byte đầu SHA-256 của chuỗi UTF-8 `HxPC1:<tên trường>:<giá trị>`, biểu diễn hex hoa. Các khóa là board, cpu, bios, model. Không tính BIOS nếu trùng serial mainboard. Khi có nhiều CPU, sắp xếp các chuỗi rồi nối bằng dấu |.
+
+Mỗi trường có mặt ở hai lần đọc đóng góp vào tổng điểm có thể đối chiếu. Chỉ trường trùng mới cộng điểm khớp. Thiếu dữ liệu không được coi là thay linh kiện. Cảnh báo riêng khi UUID hoặc serial mainboard khác nhau. Nếu không có trường cốt lõi chung, không kết luận cùng máy. Không có ngưỡng kích hoạt bản quyền. Trọng số thử nghiệm chưa hiệu chỉnh trên máy thật.
+
+Các giá trị băm vẫn có thể liên kết nhiều lần đọc. Tệp có thể bị chỉnh sửa và không chứng minh quyền sở hữu. Không đăng hồ sơ thật lên GitHub.

@@ -13,7 +13,7 @@ python -m pip install -e ".[desktop]"
 python -m hxmachineid.gui
 ```
 
-Máy bàn có đầu mã `Hx1-DPC-WIN-`, laptop dùng `Hx1-LTP-WIN-`. Khi không rõ loại máy, ứng dụng dùng `UNK`. Nếu thiếu UUID hợp lệ, ứng dụng báo lỗi và không tạo mã giả.
+Máy bàn có đầu mã `Hx1-DPC-WIN-`, laptop dùng `Hx1-LTP-WIN-`. Khi không rõ loại máy, ứng dụng dùng `UNK`. Riêng máy bàn dùng serial mainboard dự phòng nếu UUID trả về không hợp lệ. Thiếu cả hai thì dừng.
 
 ## Chạy từ thư mục dự án
 
@@ -49,3 +49,13 @@ Mã có thể bị sao chép và liên kết giữa các lần sử dụng. Ch�
 Xem [đặc tả HX1](docs/HX1.md) và [kế hoạch phát triển](docs/TODO.md).
 
 [© 2026 HxTruongVn. Bảo lưu mọi quyền.](COPYRIGHT.md)
+
+## Đối chiếu máy tính để bàn Windows
+
+1. Khi máy được nhận diện là DPC, bấm **Lưu hồ sơ PC**. Cất tệp `may.hxpc.json` ở nơi riêng tư.
+2. Sau khi nâng cấp, mở lại ứng dụng hoặc bấm **Đọc lại**.
+3. Bấm **Đối chiếu hồ sơ cũ** và chọn tệp đã lưu. Giữ lại bản gốc nếu cần so sánh về sau.
+
+Ví dụ, nếu chỉ CPU thay đổi và có đủ năm trường, ứng dụng báo khớp 85/100 điểm. Nếu chỉ đọc được UUID ở cả hai lần, ứng dụng báo khớp 40/100 và có thể đối chiếu 40/100. Điểm không phải xác suất. QR cũ chỉ chứa mã máy nên không thể dùng để truy lại cấu hình cũ.
+
+Xem [quy tắc tính điểm PC](docs/HX1.md#hxpc1).

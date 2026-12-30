@@ -15,7 +15,7 @@ except ModuleNotFoundError as exc:
 
 @unittest.skipIf(Window is None, "Install desktop extra")
 class GuiTest(unittest.TestCase):
-    @patch("hxmachineid.gui.detect", return_value=Identity("DPC", "WIN", "A" * 32))
+    @patch("hxmachineid.gui.scan", return_value=(Identity("DPC", "WIN", "A" * 32), {"uuid": "A" * 32}))
     def test_display(self, detect):
         app = QApplication.instance() or QApplication([])
         window = Window()
@@ -27,4 +27,16 @@ class GuiTest(unittest.TestCase):
         self.assertFalse(window.qr.pixmap().isNull())
         window.copy.click()
         self.assertEqual(app.clipboard().text(), window.code.text())
+        self.assertTrue(window.snapshot.isVisible())
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as folder:
+            target = (str(Path(folder) / "pc.json"), "")
+            with patch("hxmachineid.gui.QFileDialog.getSaveFileName", return_value=target):
+                window.snapshot.click()
+            with patch("hxmachineid.gui.QFileDialog.getOpenFileName", return_value=target), patch(
+                "hxmachineid.gui.QMessageBox.information"
+            ) as report:
+                window.compare.click()
+                self.assertIn("40/100", report.call_args.args[2])
         window.close()
